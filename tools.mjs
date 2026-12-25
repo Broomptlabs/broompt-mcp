@@ -7,14 +7,14 @@ const kinds = {
   scan_tool_output: ["tool", "one standalone tool result"],
   scan_document: ["document", "one extracted document or retrieval passage"],
 };
-const guide = `Use synthetic samples first. Keep your development key in FIREWALL_API_KEY on the server.
-Install with npm install https://broompt.com/sdk/broompt-sdk-0.1.0-beta.1.tgz
+const guide = `Use synthetic samples first. Keep your development key in BROOMPT_API_KEY on the server.
+Install with npm install https://broompt.com/sdk/broompt-sdk-0.1.0-beta.2.tgz
 In a Node.js 22+ ES module:
 
 import { createFirewall } from "@broompt/sdk";
 const firewall = createFirewall({
   baseUrl: "https://api.broompt.com",
-  apiKey: process.env.FIREWALL_API_KEY,
+  api_key: process.env.BROOMPT_API_KEY,
 });
 const result = await firewall.scan({
   messages: [{ role: "user", content: "When do you open?" }],
@@ -45,7 +45,7 @@ const textSchema = z.strictObject({
 const error = text => ({ isError: true, content: [{ type: "text", text }] });
 
 async function scan(key, request, kind, text, signal) {
-  if (!key || !/^\S+$/.test(key)) return error("Set FIREWALL_API_KEY on the MCP server. No scan sent.");
+  if (!key || !/^\S+$/.test(key)) return error("Set BROOMPT_API_KEY on the MCP server. No scan sent.");
   const body = kind === "document" ? { document: text } : { messages: [{ role: kind, content: text }] };
   try {
     const response = await request(endpoint, {
@@ -78,7 +78,7 @@ async function scan(key, request, kind, text, signal) {
 }
 
 export function createServer(key, request = fetch) {
-  const server = new McpServer({ name: "broompt", version: "0.1.0" });
+  const server = new McpServer({ name: "broompt", version: "0.2.0" });
   server.registerTool("get_integration_guide", {
     description: "Read a local Node.js integration example. No credentials or network needed.",
     inputSchema: z.strictObject({}),

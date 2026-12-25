@@ -7,7 +7,7 @@ const client = new Client({ name: "broompt-trial", version: "1" });
 const transport = new StdioClientTransport({
   command: process.execPath,
   args: [fileURLToPath(new URL("./server.mjs", import.meta.url))],
-  env: { FIREWALL_API_KEY: send ? process.env.FIREWALL_API_KEY ?? "" : "" },
+  env: { BROOMPT_API_KEY: send ? process.env.BROOMPT_API_KEY ?? "" : "" },
 });
 try {
   await client.connect(transport);
