@@ -4,10 +4,10 @@ Check a single prompt, retrieved passage or tool result from a coding assistant.
 
 ## Try it without a key
 
-Use Node.js 22.12 or newer. If you downloaded the [source archive](https://github.com/Clairehou111/broompt-mcp/archive/refs/tags/v0.1.0.tar.gz), unpack it and skip the first two commands.
+Use Node.js 22.12 or newer. If you downloaded the [source archive](https://github.com/Broomptlabs/broompt-mcp/archive/refs/tags/v0.1.0.tar.gz), unpack it and skip the first two commands.
 
 ```sh
-git clone --depth 1 --branch v0.1.0 https://github.com/Clairehou111/broompt-mcp.git
+git clone --depth 1 --branch v0.1.0 https://github.com/Broomptlabs/broompt-mcp.git
 cd broompt-mcp
 npm ci --ignore-scripts
 npm test
