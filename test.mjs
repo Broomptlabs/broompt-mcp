@@ -31,7 +31,7 @@ test("stdio discovery and local help run with no key", async t => {
   const client = clientForTest();
   const transport = new StdioClientTransport({
     command: process.execPath, args: [fileURLToPath(new URL("./server.mjs", import.meta.url))],
-    env: { FIREWALL_API_KEY: "" },
+    env: { BROOMPT_API_KEY: "" },
   });
   t.after(() => client.close());
   await client.connect(transport);
@@ -40,9 +40,10 @@ test("stdio discovery and local help run with no key", async t => {
     ["get_integration_guide", "scan_document", "scan_prompt", "scan_tool_output"]);
   const guide = await client.callTool({ name: "get_integration_guide", arguments: {} });
   assert.match(guide.content[0].text, /firewall.scan/);
+  assert.ok(guide.content[0].text.includes("api_key: process.env.BROOMPT_API_KEY"));
   const result = await call(client, "scan_prompt", "hello");
   assert.ok(result.isError);
-  assert.match(result.content[0].text, /No scan sent/);
+  assert.match(result.content[0].text, /Set BROOMPT_API_KEY.*No scan sent/);
 });
 
 test("one exact item per request, fixed host and minimal response", async t => {
@@ -122,7 +123,7 @@ test("stdio scan tools use the correct endpoints and never echo submitted text",
     command: process.execPath,
     args: ["--import", "data:text/javascript," + encodeURIComponent(stub),
       fileURLToPath(new URL("./server.mjs", import.meta.url))],
-    env: { FIREWALL_API_KEY: "fixture-only" },
+    env: { BROOMPT_API_KEY: "fixture-only" },
   });
   t.after(() => client.close());
   await client.connect(transport);

@@ -4,10 +4,10 @@ Check a single prompt, retrieved passage or tool result from a coding assistant.
 
 ## Try it without a key
 
-Use Node.js 22.12 or newer. If you downloaded the [source archive](https://github.com/Broomptlabs/broompt-mcp/archive/refs/tags/v0.1.0.tar.gz), unpack it and skip the first two commands.
+Use Node.js 22.12 or newer. If you downloaded the [source archive](https://github.com/Broomptlabs/broompt-mcp/archive/refs/tags/v0.2.0.tar.gz), unpack it and skip the first two commands.
 
 ```sh
-git clone --depth 1 --branch v0.1.0 https://github.com/Broomptlabs/broompt-mcp.git
+git clone --depth 1 --branch v0.2.0 https://github.com/Broomptlabs/broompt-mcp.git
 cd broompt-mcp
 npm ci --ignore-scripts
 npm test
@@ -27,7 +27,7 @@ For [Codex](https://developers.openai.com/codex/mcp/), add this entry to your us
 [mcp_servers.broompt]
 command = "node"
 args = ["/absolute/path/server.mjs"]
-env_vars = ["FIREWALL_API_KEY"]
+env_vars = ["BROOMPT_API_KEY"]
 ```
 
 For [Claude Code](https://code.claude.com/docs/en/mcp), run this from the project that needs the tools.
@@ -49,7 +49,7 @@ Try asking “Use get_integration_guide to show me where a check belongs in my c
 
 ## Send one optional sample
 
-Create a [development key](https://app.broompt.com/keys) with Balanced sensitivity and Monitor. With FIREWALL_API_KEY supplied by your secret manager, run `npm run trial -- --send-sample` to send the fixed question “When does the parcel desk open?” to Broompt. You can look up the request ID in Console. Exit code 2 means flagged or incomplete. Exit code 1 means the example could not obtain a verdict.
+Create a [development key](https://app.broompt.com/keys) with Balanced sensitivity and Monitor. With BROOMPT_API_KEY supplied by your secret manager, run `npm run trial -- --send-sample` to send the fixed question “When does the parcel desk open?” to Broompt. You can look up the request ID in Console. Exit code 2 means flagged or incomplete. Exit code 1 means the example could not obtain a verdict.
 
 Only approve a scan after reviewing its text. The three scan tools send the supplied text to https://api.broompt.com/v1/scan. They read no local files and never follow links inside the text. Inputs over 16,384 Unicode code points fail locally. Use sample text and keep customer data, keys and private prompts out. Your MCP host may retain its own conversation or tool logs.
 
