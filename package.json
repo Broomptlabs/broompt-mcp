@@ -1,0 +1,21 @@
+{
+  "name": "broompt-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Broompt stdio tools for explicit, one-item prompt injection checks",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node demo.mjs",
+    "test": "node --test test.mjs",
+    "trial": "node trial.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "zod": "4.6.5"
+  },
+  "license": "MIT"
+}
