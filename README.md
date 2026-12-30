@@ -1,6 +1,11 @@
 # Broompt MCP
 
-Check the last message in a conversation or a standalone document for prompt injection. This local Node.js server speaks MCP over stdio. It runs on demand. It cannot intercept other tools or guarantee that an assistant checks every message.
+Use [Broompt](https://broompt.com/) in Claude Code or Codex to check for prompt injection, including attempts to extract your system prompt. Scan the last message in a conversation or a standalone document.
+
+This local Node.js server speaks MCP over stdio. It runs on demand. It cannot intercept other tools or guarantee that an assistant checks every message.
+
+- [Set up the Broompt MCP server in Claude Code or Codex](https://docs.broompt.com/integrations/mcp)
+- [Protect an AI wrapper from prompt extraction](https://docs.broompt.com/prompt-protection) with request scans and local SDK checks for copied instructions in replies.
 
 ## Try it without a key
 
