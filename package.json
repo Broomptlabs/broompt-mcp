@@ -1,8 +1,8 @@
 {
   "name": "broompt-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Broompt stdio tools for explicit, one-item prompt injection checks",
+  "description": "Broompt MCP server for prompt injection checks on conversations and standalone documents",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"

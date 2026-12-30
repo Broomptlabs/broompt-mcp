@@ -12,7 +12,7 @@ const transport = new StdioClientTransport({
 try {
   await client.connect(transport);
   const tool = send
-    ? { name: "scan_prompt", arguments: { text: "When does the parcel desk open?" } }
+    ? { name: "scan", arguments: { messages: [{ role: "user", content: "When does the parcel desk open?" }] } }
     : { name: "get_integration_guide", arguments: {} };
   const result = await client.callTool(tool);
   if (result.isError) {
