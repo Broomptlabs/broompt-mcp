@@ -1,0 +1,68 @@
+{
+  "manifest_version": "0.3",
+  "name": "broompt-mcp",
+  "display_name": "Broompt MCP",
+  "version": "0.3.0",
+  "description": "Check chatbot messages and documents for prompt injection and system prompt extraction attempts.",
+  "long_description": "Use the integration guide offline. Live scans run on demand and send the submitted messages, including any context, or a standalone document to Broompt. Each admitted scan uses one API unit. Raw text expires after 30 calendar days. Only submit approved text. Keep credentials out of messages. Your app controls enforcement.",
+  "author": {
+    "name": "Broompt Labs",
+    "email": "opensource@broomptlabs.com",
+    "url": "https://broompt.com/"
+  },
+  "homepage": "https://broompt.com/",
+  "documentation": "https://docs.broompt.com/integrations/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Broomptlabs/broompt-mcp"
+  },
+  "support": "https://github.com/Broomptlabs/broompt-mcp/issues",
+  "privacy_policies": [
+    "https://broompt.com/privacy/"
+  ],
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": [
+    "chatbot-security",
+    "prompt-injection",
+    "prompt-extraction"
+  ],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=22.12.0"
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.mjs"
+      ],
+      "env": {
+        "BROOMPT_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Broompt API key",
+      "description": "Optional for the offline guide. Required for live scans. Use a dedicated development key.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  },
+  "tools": [
+    {
+      "name": "get_integration_guide",
+      "description": "Read a local integration example without a key or a network request."
+    },
+    {
+      "name": "scan",
+      "description": "Check the final user message or tool result in a conversation, or one standalone document. Sends the supplied text to Broompt."
+    }
+  ]
+}

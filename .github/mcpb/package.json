@@ -1,0 +1,8 @@
+{
+  "name": "broompt-release-tools",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "fflate": "0.8.4"
+  }
+}
